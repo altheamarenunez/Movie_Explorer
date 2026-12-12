@@ -1,14 +1,16 @@
-
 <?php
 
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\WatchlistController;
+use Illuminate\Support\Facades\Route;
 
+// HOME
 Route::get('/', function () {
     return view('welcome');
 });
 
+// TMDB TEST
 Route::get('/test-tmdb', function () {
     $response = \Illuminate\Support\Facades\Http::withToken(
         config('services.tmdb.token')
@@ -22,6 +24,7 @@ Route::get('/test-tmdb', function () {
     ]);
 });
 
+// MOVIE ROUTES
 Route::get('/movies', [MovieController::class, 'index'])
     ->name('movies.index');
 
@@ -37,6 +40,7 @@ Route::get('/movies/top-rated', [MovieController::class, 'topRated'])
 Route::get('/movies/search', [MovieController::class, 'search'])
     ->name('movies.search');
 
+// AUTHENTICATION ROUTES
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->middleware('guest');
 
@@ -54,3 +58,23 @@ Route::get('/dashboard', [AuthController::class, 'dashboard'])
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth');
+
+// WATCHLIST CRUD ROUTES
+Route::middleware('auth')->group(function () {
+
+    // READ: View saved movies
+    Route::get('/watchlist', [WatchlistController::class, 'index'])
+        ->name('watchlist.index');
+
+    // CREATE: Add a movie
+    Route::post('/watchlist', [WatchlistController::class, 'store'])
+        ->name('watchlist.store');
+
+    // UPDATE: Edit movie status or review
+    Route::put('/watchlist/{watchlist}', [WatchlistController::class, 'update'])
+        ->name('watchlist.update');
+
+    // DELETE: Remove a movie
+    Route::delete('/watchlist/{watchlist}', [WatchlistController::class, 'destroy'])
+        ->name('watchlist.destroy');
+});
