@@ -10,7 +10,6 @@ class WatchlistTest extends TestCase
 {
     use RefreshDatabase;
 
-    // TEST 1: A user can view their watchlist
     public function test_user_can_view_their_watchlist(): void
     {
         $user = User::factory()->create();
@@ -30,7 +29,6 @@ class WatchlistTest extends TestCase
             ]);
     }
 
-    // TEST 2: A user can add a movie
     public function test_user_can_add_a_movie_to_watchlist(): void
     {
         $user = User::factory()->create();
@@ -51,7 +49,7 @@ class WatchlistTest extends TestCase
         ]);
     }
 
-    // TEST 3: A user cannot add the same movie twice
+    
     public function test_user_cannot_add_duplicate_movie(): void
     {
         $user = User::factory()->create();
@@ -70,7 +68,6 @@ class WatchlistTest extends TestCase
         $response->assertUnprocessable();
     }
 
-    // TEST 4: A user can update a movie's status and review
     public function test_user_can_update_watchlist_movie(): void
     {
         $user = User::factory()->create();
@@ -95,7 +92,6 @@ class WatchlistTest extends TestCase
         ]);
     }
 
-    // TEST 5: A user cannot update another user's movie
     public function test_user_cannot_update_another_users_movie(): void
     {
         $owner = User::factory()->create();
@@ -114,7 +110,6 @@ class WatchlistTest extends TestCase
         $response->assertNotFound();
     }
 
-    // TEST 6: A user can delete their movie
     public function test_user_can_delete_their_movie(): void
     {
         $user = User::factory()->create();
@@ -134,7 +129,6 @@ class WatchlistTest extends TestCase
         ]);
     }
 
-    // TEST 7: A user cannot delete another user's movie
     public function test_user_cannot_delete_another_users_movie(): void
     {
         $owner = User::factory()->create();
@@ -155,7 +149,6 @@ class WatchlistTest extends TestCase
         ]);
     }
 
-    // TEST 8: Different users can save the same movie
     public function test_different_users_can_save_the_same_movie(): void
     {
         $userOne = User::factory()->create();
