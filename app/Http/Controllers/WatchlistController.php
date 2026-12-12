@@ -8,7 +8,6 @@ use Illuminate\Validation\Rule;
 
 class WatchlistController extends Controller
 {
-    // READ: Display the logged-in user's watchlist
     public function index()
     {
         $watchlists = auth()->user()->watchlists()
@@ -18,7 +17,6 @@ class WatchlistController extends Controller
         return response()->json($watchlists);
     }
 
-    // CREATE: Save a movie to the watchlist
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -41,7 +39,6 @@ class WatchlistController extends Controller
         ], 201);
     }
 
-    // UPDATE: Change movie status or review
     public function update(Request $request, Watchlist $watchlist)
     {
         $watchlist = $request->user()->watchlists()
@@ -60,7 +57,6 @@ class WatchlistController extends Controller
         ]);
     }
 
-    // DELETE: Remove a movie from the watchlist
     public function destroy(Watchlist $watchlist)
     {
         $watchlist = auth()->user()->watchlists()
