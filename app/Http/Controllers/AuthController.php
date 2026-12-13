@@ -6,12 +6,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use Inertia\Inertia;
 
 class AuthController extends Controller
 {
     public function showRegister()
     {
-        return view('auth.register');
+        return Inertia::render('Register');
     }
 
     public function register(Request $request)
@@ -36,7 +37,7 @@ class AuthController extends Controller
 
     public function showLogin()
     {
-        return view('auth.login');
+        return Inertia::render('Login');
     }
 
     public function login(Request $request)
@@ -69,6 +70,8 @@ class AuthController extends Controller
 
     public function dashboard()
     {
-        return view('dashboard');
+        return Inertia::render('Dashboard', [
+            'user' => Auth::user(),
+        ]);
     }
 }
