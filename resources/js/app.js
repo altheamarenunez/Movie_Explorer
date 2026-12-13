@@ -1,4 +1,3 @@
-
 import './bootstrap';
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
@@ -9,9 +8,6 @@ createInertiaApp({
         const pages = import.meta.glob('./Pages/**/*.jsx', {
             eager: true,
         });
-
-        console.log('Requested page:', name);
-        console.log('Available pages:', Object.keys(pages));
 
         return pages[`./Pages/${name}.jsx`];
     },

@@ -1,8 +1,8 @@
-
 <?php
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\WatchlistController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -42,7 +42,6 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::get('/dashboard', [AuthController::class, 'dashboard'])
     ->middleware('auth');
 
-
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth');
 
@@ -50,4 +49,18 @@ Route::get('/react-test', function () {
     return Inertia::render('Home', [
         'message' => 'Welcome to Movie Explorer!',
     ]);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/watchlist', [WatchlistController::class, 'index'])
+        ->name('watchlist.index');
+
+    Route::post('/watchlist', [WatchlistController::class, 'store'])
+        ->name('watchlist.store');
+
+    Route::put('/watchlist/{watchlist}', [WatchlistController::class, 'update'])
+        ->name('watchlist.update');
+
+    Route::delete('/watchlist/{watchlist}', [WatchlistController::class, 'destroy'])
+        ->name('watchlist.destroy');
 });

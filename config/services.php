@@ -1,4 +1,3 @@
-
 <?php
 
 return [
@@ -25,6 +24,7 @@ return [
     ],
 
     'tmdb' => [
-    'token' => env('TMDB_READ_ACCESS_TOKEN'),
-],
+        'token' => env('TMDB_READ_ACCESS_TOKEN'),
+    ],
+
 ];
