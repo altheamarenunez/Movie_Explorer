@@ -33,12 +33,12 @@ class MovieController extends Controller
                 'message' => 'Unable to connect to the movie service. Please try again later.',
             ], 503);
 
-       } catch (RequestException $e) {
-    return response()->json([
-        'message' => 'The movie service returned an error.',
-        'tmdb_status' => $e->response->status(),
-    ], 502);
-}
+        } catch (RequestException $e) {
+            return response()->json([
+                'message' => 'The movie service returned an error. Please try again later.',
+                'tmdb_status' => $e->response->status(),
+            ], 502);
+        }
     }
 
     public function index()
@@ -119,6 +119,7 @@ class MovieController extends Controller
         } catch (RequestException $e) {
             return response()->json([
                 'message' => 'The movie service returned an error. Please try again later.',
+                'tmdb_status' => $e->response->status(),
             ], 502);
         }
     }
