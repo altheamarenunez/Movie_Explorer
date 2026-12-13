@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -7,7 +8,37 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return view('welcome');
+    return Inertia::render('Home', [
+        'message' => 'Welcome to Movie Explorer!',
+    ]);
+});
+
+Route::get('/discover', function () {
+    return Inertia::render('Discover');
+});
+
+Route::get('/movies/popular', function () {
+    return Inertia::render('Movies', [
+        'category' => 'popular',
+    ]);
+});
+
+Route::get('/discover/now-playing', function () {
+    return Inertia::render('Movies', [
+        'category' => 'now-playing',
+    ]);
+});
+
+Route::get('/discover/upcoming', function () {
+    return Inertia::render('Movies', [
+        'category' => 'upcoming',
+    ]);
+});
+
+Route::get('/discover/top-rated', function () {
+    return Inertia::render('Movies', [
+        'category' => 'top-rated',
+    ]);
 });
 
 Route::get('/test-tmdb', [MovieController::class, 'testTmdb']);
@@ -28,22 +59,28 @@ Route::get('/movies/search', [MovieController::class, 'search'])
     ->name('movies.search');
 
 Route::get('/register', [AuthController::class, 'showRegister'])
-    ->middleware('guest');
+    ->middleware('guest')
+    ->name('register');
 
 Route::post('/register', [AuthController::class, 'register'])
-    ->middleware('guest');
+    ->middleware('guest')
+    ->name('register.store');
 
 Route::get('/login', [AuthController::class, 'showLogin'])
-    ->middleware('guest');
+    ->middleware('guest')
+    ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
-    ->middleware('guest');
+    ->middleware('guest')
+    ->name('login.store');
 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('dashboard');
 
 Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('logout');
 
 Route::get('/react-test', function () {
     return Inertia::render('Home', [
@@ -52,6 +89,10 @@ Route::get('/react-test', function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::get('/my-watchlist', function () {
+        return Inertia::render('Watchlist');
+    })->name('watchlist.page');
+
     Route::get('/watchlist', [WatchlistController::class, 'index'])
         ->name('watchlist.index');
 

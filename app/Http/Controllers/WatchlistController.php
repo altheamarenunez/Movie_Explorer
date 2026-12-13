@@ -1,39 +1,75 @@
 <?php
 
-namespace App\Models;
+namespace App\Http\Controllers;
 
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Watchlist;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
-class User extends Authenticatable
+class WatchlistController extends Controller
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
-
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
-
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    protected function casts(): array
+    public function index()
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        $watchlists = auth()->user()
+            ->watchlists()
+            ->latest()
+            ->get();
+
+        return response()->json($watchlists);
     }
 
-    public function watchlists(): HasMany
+    public function store(Request $request)
     {
-        return $this->hasMany(Watchlist::class);
+        $validated = $request->validate([
+            'movie_id' => [
+                'required',
+                'integer',
+                Rule::unique('watchlists', 'movie_id')
+                    ->where('user_id', $request->user()->id),
+            ],
+            'movie_title' => 'required|string|max:255',
+            'poster_path' => 'nullable|string',
+        ]);
+
+        $watchlist = $request->user()
+            ->watchlists()
+            ->create($validated);
+
+        return response()->json([
+            'message' => 'Movie added to your watchlist!',
+            'watchlist' => $watchlist,
+        ], 201);
+    }
+
+    public function update(Request $request, Watchlist $watchlist)
+    {
+        $watchlist = $request->user()
+            ->watchlists()
+            ->findOrFail($watchlist->id);
+
+        $validated = $request->validate([
+            'status' => 'sometimes|required|in:Want to Watch,Watched',
+            'review' => 'sometimes|nullable|string',
+        ]);
+
+        $watchlist->update($validated);
+
+        return response()->json([
+            'message' => 'Watchlist updated successfully!',
+            'watchlist' => $watchlist,
+        ]);
+    }
+
+    public function destroy(Watchlist $watchlist)
+    {
+        $watchlist = auth()->user()
+            ->watchlists()
+            ->findOrFail($watchlist->id);
+
+        $watchlist->delete();
+
+        return response()->json([
+            'message' => 'Movie removed from your watchlist!',
+        ]);
     }
 }
