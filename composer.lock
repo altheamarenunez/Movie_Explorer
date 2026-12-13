@@ -4,11 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
     "content-hash": "edd93764a9d272c20939f56435e3e6e9",
-=======
-    "content-hash": "53b5d56b3b7e3cbac1713e68c8850f6c",
->>>>>>> origin/main
     "packages": [
         {
             "name": "brick/math",
@@ -1079,7 +1075,6 @@
             "published-time": "2026-08-24T09:15:56+00:00"
         },
         {
-<<<<<<< HEAD
             "name": "inertiajs/inertia-laravel",
             "version": "v3.8.0",
             "source": {
@@ -1153,8 +1148,6 @@
             "published-time": "2026-11-23T20:34:06+00:00"
         },
         {
-=======
->>>>>>> origin/main
             "name": "laravel/framework",
             "version": "v12.74.0",
             "source": {
