@@ -29,9 +29,10 @@ class AuthController extends Controller
         ]);
 
         Auth::login($user);
+
         $request->session()->regenerate();
 
-        return redirect('/dashboard');
+        return redirect()->route('home');
     }
 
     public function showLogin()
@@ -46,10 +47,15 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt(
+            $credentials,
+            $request->boolean('remember')
+        )) {
+
             $request->session()->regenerate();
 
-            return redirect()->intended('/dashboard');
+            // After login, go directly to Home
+            return redirect()->route('home');
         }
 
         return back()->withErrors([
@@ -62,13 +68,9 @@ class AuthController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
+
         $request->session()->regenerateToken();
 
-        return redirect('/login');
-    }
-
-    public function dashboard()
-    {
-        return view('dashboard');
+        return redirect()->route('home');
     }
 }

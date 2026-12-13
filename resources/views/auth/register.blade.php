@@ -1,42 +1,185 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Register - Movie Explorer</title>
+
+    @vite([
+        'resources/css/app.css',
+        'resources/js/app.js'
+    ])
+
 </head>
-<body>
 
-    <h1>Create Account</h1>
 
-    @if ($errors->any())
-        @foreach ($errors->all() as $error)
-            <p style="color:red">{{ $error }}</p>
-        @endforeach
-    @endif
+<body class="auth-page">
 
-    <form method="POST" action="/register">
-        @csrf
+<div class="auth-container">
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}" required>
-        <br><br>
+    <div class="auth-brand">
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
-        <br><br>
+        <a href="{{ url('/') }}"
+           class="logo">
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
-        <br><br>
+            🎬 Movie<span>Explorer</span>
 
-        <label>Confirm Password:</label>
-        <input type="password" name="password_confirmation" required>
-        <br><br>
+        </a>
 
-        <button type="submit">Register</button>
-    </form>
+    </div>
 
-    <p>Already have an account? <a href="/login">Login</a></p>
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+
+            <p class="section-label">
+                JOIN MOVIE EXPLORER
+            </p>
+
+            <h1>
+                Create Account
+            </h1>
+
+            <p>
+                Start your movie journey today.
+            </p>
+
+        </div>
+
+
+        @if ($errors->any())
+
+            <div class="auth-errors">
+
+                @foreach ($errors->all() as $error)
+
+                    <p>
+                        {{ $error }}
+                    </p>
+
+                @endforeach
+
+            </div>
+
+        @endif
+
+
+        <form method="POST"
+              action="/register"
+              class="auth-form">
+
+            @csrf
+
+
+            <div class="form-group">
+
+                <label for="name">
+                    Name
+                </label>
+
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value="{{ old('name') }}"
+                    placeholder="Your name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    placeholder="you@example.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password_confirmation">
+                    Confirm Password
+                </label>
+
+                <input
+                    id="password_confirmation"
+                    type="password"
+                    name="password_confirmation"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit"
+                    class="auth-submit">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <p class="auth-footer">
+
+            Already have an account?
+
+            <a href="/login">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+
+    <p class="auth-back">
+
+        <a href="{{ url('/') }}">
+            ← Back to Movie Explorer
+        </a>
+
+    </p>
+
+</div>
 
 </body>
+
 </html>
