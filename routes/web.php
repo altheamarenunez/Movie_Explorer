@@ -2,25 +2,15 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MovieController;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/test-tmdb', function () {
-    $response = \Illuminate\Support\Facades\Http::withToken(
-        config('services.tmdb.token')
-    )->get('https://api.themoviedb.org/3/movie/popular');
-
-    $response->throw();
-
-    return response()->json([
-        'message' => 'TMDB connection successful!',
-        'sample_movie' => $response->json('results.0.title'),
-    ]);
-});
+Route::get('/test-tmdb', [MovieController::class, 'testTmdb']);
 
 Route::get('/movies', [MovieController::class, 'index'])
     ->name('movies.index');
@@ -52,5 +42,12 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::get('/dashboard', [AuthController::class, 'dashboard'])
     ->middleware('auth');
 
+
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth');
+
+Route::get('/react-test', function () {
+    return Inertia::render('Home', [
+        'message' => 'Welcome to Movie Explorer!',
+    ]);
+});
