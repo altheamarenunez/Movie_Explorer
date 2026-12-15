@@ -74,7 +74,6 @@ export default function Navbar() {
 
                 .navbar-register {
                     background: #ed1c24;
-                    border: none;
                 }
 
                 .navbar-register:hover {

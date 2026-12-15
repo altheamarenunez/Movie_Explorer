@@ -387,11 +387,11 @@ export default function Home({ message }) {
 
                         <div className="hero-buttons">
                             <Link href="/movies/popular" className="hero-button primary-button">
-                                🎬 Explore Movies
+                                Explore Movies
                             </Link>
 
                             <Link href="/discover/now-playing" className="hero-button secondary-button">
-                                ▶ Now Playing
+                                Now Playing
                             </Link>
                         </div>
                     </div>

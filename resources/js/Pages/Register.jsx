@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { useForm } from '@inertiajs/react';
+import { useForm, Link } from '@inertiajs/react';
 
 export default function Register({ errors = {} }) {
     const { data, setData, post, processing } = useForm({
@@ -18,7 +18,9 @@ export default function Register({ errors = {} }) {
     return (
         <div className="auth-page">
             <style>{`
-                * { box-sizing: border-box; }
+                * {
+                    box-sizing: border-box;
+                }
 
                 body {
                     margin: 0;
@@ -54,7 +56,9 @@ export default function Register({ errors = {} }) {
                     margin-bottom: 25px;
                 }
 
-                .auth-logo span { color: #ed1c24; }
+                .auth-logo span {
+                    color: #ed1c24;
+                }
 
                 .auth-card h1 {
                     text-align: center;
@@ -69,7 +73,9 @@ export default function Register({ errors = {} }) {
                     margin-bottom: 25px;
                 }
 
-                .auth-field { margin-bottom: 16px; }
+                .auth-field {
+                    margin-bottom: 16px;
+                }
 
                 .auth-field label {
                     display: block;
@@ -88,7 +94,9 @@ export default function Register({ errors = {} }) {
                     outline: none;
                 }
 
-                .auth-field input:focus { border-color: #ed1c24; }
+                .auth-field input:focus {
+                    border-color: #ed1c24;
+                }
 
                 .auth-error {
                     color: #ff666b;
@@ -108,6 +116,10 @@ export default function Register({ errors = {} }) {
                     margin-top: 8px;
                 }
 
+                .auth-button:hover {
+                    background: #c9151c;
+                }
+
                 .auth-button:disabled {
                     opacity: .6;
                     cursor: not-allowed;
@@ -120,18 +132,25 @@ export default function Register({ errors = {} }) {
                     margin-top: 25px;
                 }
 
-                .auth-footer a, .auth-home { color: #ff555b; }
+                .auth-footer a {
+                    color: #ff555b;
+                    text-decoration: none;
+                    font-weight: bold;
+                }
 
                 .auth-home {
                     display: block;
                     text-align: center;
                     margin-top: 20px;
+                    color: #aaa;
                     text-decoration: none;
                     font-size: 13px;
                 }
 
                 @media (max-width: 480px) {
-                    .auth-card { padding: 28px 22px; }
+                    .auth-card {
+                        padding: 28px 22px;
+                    }
                 }
             `}</style>
 
@@ -210,12 +229,12 @@ export default function Register({ errors = {} }) {
                 </form>
 
                 <p className="auth-footer">
-                    Already have an account? <a href="/login">Sign In</a>
+                    Already have an account? <Link href="/login">Sign In</Link>
                 </p>
 
-                <a className="auth-home" href="/">
+                <Link className="auth-home" href="/">
                     Back to Home
-                </a>
+                </Link>
             </div>
         </div>
     );
