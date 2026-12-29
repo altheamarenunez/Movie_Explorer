@@ -103,7 +103,7 @@ export default function Navbar() {
             `}</style>
 
             <nav className="main-navbar">
-                <Link href="/" className="navbar-logo">
+                <Link href="/" className="navbar-logo text-white font-bold whitespace-nowrap">
                     MOVIE<span>EXPLORER</span>
                 </Link>
 
