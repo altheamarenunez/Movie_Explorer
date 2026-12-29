@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import Navbar from './Navbar';
 
@@ -7,6 +6,8 @@ export default function Watchlist() {
     const [filter, setFilter] = useState('All');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [reviewDrafts, setReviewDrafts] = useState({});
+    const [savingReviews, setSavingReviews] = useState({});
 
     const csrfToken = document
         .querySelector('meta[name="csrf-token"]')
@@ -15,6 +16,7 @@ export default function Watchlist() {
     const fetchMovies = async () => {
         try {
             setLoading(true);
+
             const response = await fetch('/watchlist', {
                 headers: { Accept: 'application/json' },
                 credentials: 'same-origin',
@@ -58,6 +60,56 @@ export default function Watchlist() {
             await fetchMovies();
         } catch (err) {
             setError(err.message);
+        }
+    };
+
+    const saveReview = async (movie) => {
+        const review = (reviewDrafts[movie.id] ?? movie.review ?? '').trim();
+
+        if (!review) {
+            setError('Please write a review before saving.');
+            return;
+        }
+
+        try {
+            setSavingReviews((previous) => ({
+                ...previous,
+                [movie.id]: true,
+            }));
+            setError('');
+
+            const response = await fetch(`/watchlist/${movie.id}`, {
+                method: 'PUT',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                body: JSON.stringify({ review }),
+            });
+
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
+                throw new Error(
+                    data.message || 'Failed to save your review.'
+                );
+            }
+
+            setReviewDrafts((previous) => ({
+                ...previous,
+                [movie.id]: review,
+            }));
+
+            await fetchMovies();
+            window.alert('Your review has been saved!');
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setSavingReviews((previous) => ({
+                ...previous,
+                [movie.id]: false,
+            }));
         }
     };
 
@@ -272,6 +324,70 @@ export default function Watchlist() {
                     background: #494952;
                 }
 
+                .review-section {
+                    margin-top: 16px;
+                    padding-top: 14px;
+                    border-top: 1px solid #303039;
+                }
+
+                .review-section h4 {
+                    margin: 0 0 10px;
+                    color: #fff;
+                    font-size: 14px;
+                }
+
+                .review-textarea {
+                    width: 100%;
+                    min-height: 90px;
+                    resize: vertical;
+                    padding: 11px;
+                    border: 1px solid #383842;
+                    border-radius: 8px;
+                    background: #24242d;
+                    color: #fff;
+                    font: inherit;
+                    font-size: 13px;
+                    line-height: 1.5;
+                    outline: none;
+                }
+
+                .review-textarea:focus {
+                    border-color: #ed1c24;
+                }
+
+                .review-textarea::placeholder {
+                    color: #888894;
+                }
+
+                .review-btn {
+                    width: 100%;
+                    margin-top: 9px;
+                    padding: 10px;
+                    border: none;
+                    border-radius: 8px;
+                    background: #ed1c24;
+                    color: white;
+                    font-size: 13px;
+                    font-weight: bold;
+                    cursor: pointer;
+                }
+
+                .review-btn:hover {
+                    background: #c9151c;
+                }
+
+                .review-btn:disabled {
+                    opacity: .6;
+                    cursor: not-allowed;
+                }
+
+                .review-note {
+                    margin: 8px 0 0;
+                    color: #a1a1aa;
+                    font-size: 12px;
+                    line-height: 1.5;
+                }
+
                 .empty-state,
                 .loading-state,
                 .error-state {
@@ -309,6 +425,7 @@ export default function Watchlist() {
 
                 .error-state {
                     color: #ff777d;
+                    margin-bottom: 20px;
                 }
 
                 @media (max-width: 480px) {
@@ -345,7 +462,7 @@ export default function Watchlist() {
                 <main className="watchlist-container">
                     <header className="watchlist-header">
                         <div className="watchlist-badge">
-                            ♥ PERSONAL COLLECTION
+                            PERSONAL COLLECTION
                         </div>
 
                         <h1>
@@ -370,15 +487,17 @@ export default function Watchlist() {
                         ))}
                     </div>
 
+                    {error && (
+                        <div className="error-state">{error}</div>
+                    )}
+
                     {loading ? (
                         <div className="loading-state">
                             Loading your watchlist...
                         </div>
-                    ) : error ? (
-                        <div className="error-state">{error}</div>
                     ) : filteredMovies.length === 0 ? (
                         <div className="empty-state">
-                            <div className="empty-icon">🎬</div>
+                            <div className="empty-icon">MOVIE</div>
                             <h2>Your watchlist is empty</h2>
                             <p>
                                 Discover movies and add your favorites
@@ -430,6 +549,46 @@ export default function Watchlist() {
                                             >
                                                 Remove
                                             </button>
+                                        </div>
+
+                                        <div className="review-section">
+                                            <h4>My Review</h4>
+
+                                            {movie.status === 'Watched' ? (
+                                                <>
+                                                    <textarea
+                                                        className="review-textarea"
+                                                        placeholder="Write your thoughts about this movie..."
+                                                        value={
+                                                            reviewDrafts[movie.id] ??
+                                                            movie.review ??
+                                                            ''
+                                                        }
+                                                        onChange={(e) =>
+                                                            setReviewDrafts((previous) => ({
+                                                                ...previous,
+                                                                [movie.id]: e.target.value,
+                                                            }))
+                                                        }
+                                                    />
+
+                                                    <button
+                                                        className="review-btn"
+                                                        onClick={() => saveReview(movie)}
+                                                        disabled={!!savingReviews[movie.id]}
+                                                    >
+                                                        {savingReviews[movie.id]
+                                                            ? 'Saving...'
+                                                            : movie.review
+                                                              ? 'Update Review'
+                                                              : 'Save Review'}
+                                                    </button>
+                                                </>
+                                            ) : (
+                                                <p className="review-note">
+                                                    Mark this movie as Watched to add a review.
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
                                 </article>
