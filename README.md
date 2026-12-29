@@ -1,10 +1,17 @@
-﻿# MOVIE EXPLORER
+﻿
+# MOVIE EXPLORER
 
 ## Project Overview
 
 Movie Explorer is a web application that allows users to discover and explore movies using movie information from The Movie Database (TMDB) API. Users can browse different movie categories, search for movies, view movie information, and save movies to their personal watchlists.
 
 The application is developed using Laravel, React, and Inertia.js, with PostgreSQL as its database management system.
+
+## Narrative Theme Justification
+
+Movie Explorer follows a movie-discovery theme designed to help users explore different movie categories, discover films, and organize movies they want to watch.
+
+The application's sections guide users through the movie discovery experience, from browsing available movies to managing a personal watchlist. Its dark cinema-inspired interface, combined with red accents and movie-related visual elements, reinforces the identity of the application and creates a consistent movie-themed experience.
 
 ## Project Objectives
 
@@ -32,19 +39,25 @@ The application is developed using Laravel, React, and Inertia.js, with PostgreS
 ## Main Features
 
 ### 1. Movie Discovery
+
 Browse different movie categories, including popular movies, now playing, upcoming movies, and top-rated movies.
 
 ### 2. Movie Search
+
 Search for movies by entering a movie title.
 
 ### 3. Movie Information
+
 Explore movie information, including movie titles, posters, release dates, and ratings.
 
 ### 4. User Authentication
+
 Create an account, log in, and log out securely.
 
 ### 5. My Watchlist
+
 Manage a personal movie watchlist by:
+
 - Adding movies.
 - Viewing saved movies.
 - Updating movie status.
@@ -187,15 +200,19 @@ Final test results should be updated after testing the complete application.
 ## Technical Implementation
 
 ### Public API Integration
+
 The application uses Laravel's HTTP client to retrieve movie information from TMDB. API responses for movie categories are cached for one hour to reduce repeated requests. The application also handles API connection and response errors.
 
 ### User Authentication
+
 Users can register, log in, and log out. Authentication protects personal watchlist features and ensures users can only manage their own saved records.
 
 ### Watchlist CRUD
+
 The watchlist uses Laravel models, controllers, and database migrations to perform Create, Read, Update, and Delete operations. Each watchlist record is associated with a specific user.
 
 ### Frontend Integration
+
 React provides the user interface, while Inertia.js connects the React pages with the Laravel application.
 
 ## Developers
@@ -223,6 +240,6 @@ GitHub: https://github.com/altheamarenunez/Movie_Explorer
 
 ---
 
-**Course:** IT 110 – Web Systems and Technologies
-**Project:** Movie Explorer
+**Course:** IT 110 – Web Systems and Technologies  
+**Project:** Movie Explorer  
 **Academic Year:** 2025–2026
