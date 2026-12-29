@@ -30,123 +30,9 @@ export default function Home({ message }) {
                         linear-gradient(135deg, #050505, #0b0b0d 45%, #111116);
                 }
 
-                .hero {
-                    min-height: 650px;
-                    max-width: 1200px;
-                    margin: auto;
-                    padding: 100px 30px 70px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 50px;
-                }
-
-                .hero-content {
-                    max-width: 650px;
-                }
-
-                .welcome-message {
-                    display: inline-block;
-                    padding: 10px 18px;
-                    margin-bottom: 25px;
-                    border: 1px solid rgba(237,28,36,.4);
-                    border-radius: 30px;
-                    background: rgba(237,28,36,.10);
-                    color: #ddd;
-                    font-size: 14px;
-                }
-
-                .welcome-message span {
-                    color: #ed1c24;
-                    font-weight: bold;
-                }
-
-                .movie-logo {
-                    display: flex;
-                    align-items: center;
-                    gap: 12px;
-                    margin-bottom: 25px;
-                    font-size: 24px;
-                    font-weight: 800;
-                }
-
-                .logo-icon {
-                    background: #ed1c24;
-                    padding: 8px 12px;
-                    border-radius: 5px;
-                }
-
                 .logo-text span,
                 .hero h1 span,
                 .section-title h2 span {
-                    color: #ed1c24;
-                }
-
-                .hero-badge {
-                    display: inline-block;
-                    padding: 8px 15px;
-                    margin-bottom: 20px;
-                    border: 1px solid rgba(237,28,36,.4);
-                    border-radius: 30px;
-                    color: #ed1c24;
-                    font-size: 12px;
-                    font-weight: bold;
-                    letter-spacing: 1.5px;
-                    text-transform: uppercase;
-                }
-
-                .hero h1 {
-                    font-size: clamp(48px, 7vw, 82px);
-                    line-height: .95;
-                    margin: 0 0 25px;
-                    font-weight: 900;
-                    letter-spacing: -3px;
-                }
-
-                .hero-description {
-                    max-width: 600px;
-                    color: #a5a5a8;
-                    font-size: 17px;
-                    line-height: 1.8;
-                    margin-bottom: 35px;
-                }
-
-                .hero-buttons {
-                    display: flex;
-                    gap: 14px;
-                    flex-wrap: wrap;
-                }
-
-                .hero-button {
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 14px 25px;
-                    border-radius: 6px;
-                    text-decoration: none;
-                    font-size: 14px;
-                    font-weight: 700;
-                    transition: .25s;
-                }
-
-                .primary-button {
-                    background: #ed1c24;
-                    color: white;
-                }
-
-                .primary-button:hover {
-                    background: #c9151c;
-                    transform: translateY(-2px);
-                }
-
-                .secondary-button {
-                    background: rgba(255,255,255,.04);
-                    border: 1px solid #33333a;
-                    color: white;
-                }
-
-                .secondary-button:hover {
-                    border-color: #ed1c24;
                     color: #ed1c24;
                 }
 
@@ -230,121 +116,18 @@ export default function Home({ message }) {
                     letter-spacing: 2px;
                 }
 
-                .features {
-                    max-width: 1200px;
-                    margin: auto;
-                    padding: 30px 30px 90px;
-                }
-
-                .section-title {
-                    text-align: center;
-                    margin-bottom: 40px;
-                }
-
-                .section-title h2 {
-                    font-size: 32px;
-                    margin-bottom: 10px;
-                }
-
-                .section-title p {
-                    color: #777;
-                    font-size: 14px;
-                }
-
-                .feature-grid {
-                    display: grid;
-                    grid-template-columns: repeat(3, 1fr);
-                    gap: 20px;
-                }
-
-                .feature-card {
-                    display: block;
-                    padding: 30px;
-                    background: linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
-                    border: 1px solid #26262b;
-                    border-radius: 10px;
-                    transition: .3s;
-                    color: white;
-                    text-decoration: none;
-                    cursor: pointer;
-                }
-
-                .feature-card:hover {
-                    transform: translateY(-5px);
-                    border-color: rgba(237,28,36,.7);
-                    background: linear-gradient(145deg, rgba(237,28,36,.12), rgba(255,255,255,.02));
-                    box-shadow: 0 10px 30px rgba(237,28,36,.10);
-                }
-
-                .feature-card:focus-visible {
-                    outline: 2px solid #ed1c24;
-                    outline-offset: 4px;
-                }
-
-                .feature-icon {
-                    font-size: 28px;
-                    margin-bottom: 20px;
-                }
-
-                .feature-card h3 {
-                    margin-bottom: 10px;
-                    font-size: 19px;
-                }
-
-                .feature-card p {
-                    color: #888;
-                    line-height: 1.7;
-                    font-size: 14px;
-                }
-
                 @media (max-width: 900px) {
-                    .hero {
-                        flex-direction: column;
-                        text-align: center;
-                        padding-top: 70px;
-                    }
-
-                    .hero-description {
-                        margin-left: auto;
-                        margin-right: auto;
-                    }
-
-                    .hero-buttons {
-                        justify-content: center;
-                    }
-
                     .cinema-art {
                         transform: scale(.85);
                         margin-top: -30px;
                     }
-
-                    .feature-grid {
-                        grid-template-columns: 1fr;
-                    }
                 }
 
                 @media (max-width: 600px) {
-                    .hero h1 {
-                        font-size: 50px;
-                        letter-spacing: -2px;
-                    }
-
-                    .hero-description {
-                        font-size: 15px;
-                    }
-
                     .cinema-art {
                         transform: scale(.65);
                         margin-top: -60px;
                         margin-bottom: -70px;
-                    }
-
-                    .hero-buttons {
-                        flex-direction: column;
-                    }
-
-                    .hero-button {
-                        width: 100%;
                     }
                 }
             `}</style>
@@ -352,45 +135,54 @@ export default function Home({ message }) {
             <Navbar />
 
             <main className="home-page">
-                <section className="hero">
-                    <div className="hero-content">
+                <section className="mx-auto flex min-h-[650px] max-w-[1200px] flex-col items-center justify-between gap-[50px] px-[30px] pb-[70px] pt-[70px] text-center min-[901px]:flex-row min-[901px]:pt-[100px] min-[901px]:text-left">
+
+                    <div className="w-full max-w-[650px]">
 
                         {user && (
-                            <div className="welcome-message">
-                                Welcome back, <span>{user.name}</span>!
+                            <div className="mb-[25px] inline-block rounded-full border border-[rgba(237,28,36,0.4)] bg-[rgba(237,28,36,0.10)] px-[18px] py-[10px] text-sm text-[#ddd]">
+                                Welcome back, <span className="font-bold text-[#ed1c24]">{user.name}</span>!
                             </div>
                         )}
 
-                        <div className="movie-logo">
-                            <div className="logo-icon">🎬</div>
+                        <div className="mb-[25px] flex items-center justify-center gap-3 text-2xl font-extrabold min-[901px]:justify-start">
+                            <div className="rounded-[5px] bg-[#ed1c24] px-3 py-2">
+                                🎬
+                            </div>
                             <div className="logo-text">
                                 Movie<span>Explorer</span>
                             </div>
                         </div>
 
-                        <div className="hero-badge">
+                        <div className="mb-5 inline-block rounded-full border border-[rgba(237,28,36,0.4)] px-[15px] py-2 text-xs font-bold uppercase tracking-[1.5px] text-[#ed1c24]">
                             Your Movie Destination
                         </div>
 
-                        <h1>
+                        <h1 className="mb-[25px] text-[50px] font-black leading-[0.95] tracking-[-2px] min-[601px]:text-[clamp(48px,7vw,82px)] min-[601px]:tracking-[-3px]">
                             Your Next
                             <span> Movie </span>
                             Starts Here.
                         </h1>
 
-                        <p className="hero-description">
+                        <p className="mx-auto mb-[35px] max-w-[600px] text-[15px] leading-[1.8] text-[#a5a5a8] min-[601px]:text-[17px] min-[901px]:mx-0">
                             Discover popular movies, explore what's
                             playing now, find upcoming releases, and
                             save your favorite movies to your personal
                             watchlist.
                         </p>
 
-                        <div className="hero-buttons">
-                            <Link href="/movies/popular" className="hero-button primary-button">
+                        <div className="flex flex-col flex-wrap justify-center gap-[14px] min-[601px]:flex-row min-[901px]:justify-start">
+                            <Link
+                                href="/movies/popular"
+                                className="inline-flex w-full items-center justify-center rounded-md bg-[#ed1c24] px-[25px] py-[14px] text-sm font-bold text-white no-underline transition duration-200 hover:-translate-y-0.5 hover:bg-[#c9151c] min-[601px]:w-auto"
+                            >
                                 Explore Movies
                             </Link>
 
-                            <Link href="/discover/now-playing" className="hero-button secondary-button">
+                            <Link
+                                href="/discover/now-playing"
+                                className="inline-flex w-full items-center justify-center rounded-md border border-[#33333a] bg-[rgba(255,255,255,0.04)] px-[25px] py-[14px] text-sm font-bold text-white no-underline transition duration-200 hover:border-[#ed1c24] hover:text-[#ed1c24] min-[601px]:w-auto"
+                            >
                                 Now Playing
                             </Link>
                         </div>
@@ -417,42 +209,62 @@ export default function Home({ message }) {
                     </div>
                 </section>
 
-                <section className="features">
-                    <div className="section-title">
-                        <h2>
+                <section className="mx-auto max-w-[1200px] px-[30px] pb-[90px] pt-[30px]">
+
+                    <div className="mb-10 text-center">
+                        <h2 className="mb-[10px] text-[32px] font-bold">
                             Everything You Need to
                             <span> Explore Movies</span>
                         </h2>
-                        <p>Find your next favorite movie in one place.</p>
+                        <p className="text-sm text-[#777]">
+                            Find your next favorite movie in one place.
+                        </p>
                     </div>
 
-                    <div className="feature-grid">
-                        <Link href="/discover" className="feature-card">
-                            <div className="feature-icon">🔎</div>
-                            <h3>Discover Movies</h3>
-                            <p>
+                    <div className="grid grid-cols-1 gap-5 min-[901px]:grid-cols-3">
+
+                        <Link
+                            href="/discover"
+                            className="block cursor-pointer rounded-[10px] border border-[#26262b] bg-[linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-[30px] text-white no-underline transition duration-300 hover:-translate-y-[5px] hover:border-[rgba(237,28,36,0.7)] hover:bg-[linear-gradient(145deg,rgba(237,28,36,0.12),rgba(255,255,255,0.02))] hover:shadow-[0_10px_30px_rgba(237,28,36,0.10)] focus-visible:outline-2 focus-visible:outline-[#ed1c24] focus-visible:outline-offset-4"
+                        >
+                            <div className="mb-5 text-[28px]">🔎</div>
+                            <h3 className="mb-[10px] text-[19px] font-bold">
+                                Discover Movies
+                            </h3>
+                            <p className="text-sm leading-[1.7] text-[#888]">
                                 Search for movies and find titles
                                 that match what you want to watch.
                             </p>
                         </Link>
 
-                        <Link href="/movies/popular" className="feature-card">
-                            <div className="feature-icon">🎥</div>
-                            <h3>Explore Categories</h3>
-                            <p>
+                        <Link
+                            href="/movies/popular"
+                            className="block cursor-pointer rounded-[10px] border border-[#26262b] bg-[linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-[30px] text-white no-underline transition duration-300 hover:-translate-y-[5px] hover:border-[rgba(237,28,36,0.7)] hover:bg-[linear-gradient(145deg,rgba(237,28,36,0.12),rgba(255,255,255,0.02))] hover:shadow-[0_10px_30px_rgba(237,28,36,0.10)] focus-visible:outline-2 focus-visible:outline-[#ed1c24] focus-visible:outline-offset-4"
+                        >
+                            <div className="mb-5 text-[28px]">🎥</div>
+                            <h3 className="mb-[10px] text-[19px] font-bold">
+                                Explore Categories
+                            </h3>
+                            <p className="text-sm leading-[1.7] text-[#888]">
                                 Browse popular, now playing, upcoming,
                                 and top-rated movies from TMDB.
                             </p>
                         </Link>
 
-                        <Link href="/my-watchlist" className="feature-card">
-                            <div className="feature-icon">⭐</div>
-                            <h3>Build Your Watchlist</h3>
-                            <p>
+                        <Link
+                            href="/my-watchlist"
+                            className="block cursor-pointer rounded-[10px] border border-[#26262b] bg-[linear-gradient(145deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-[30px] text-white no-underline transition duration-300 hover:-translate-y-[5px] hover:border-[rgba(237,28,36,0.7)] hover:bg-[linear-gradient(145deg,rgba(237,28,36,0.12),rgba(255,255,255,0.02))] hover:shadow-[0_10px_30px_rgba(237,28,36,0.10)] focus-visible:outline-2 focus-visible:outline-[#ed1c24] focus-visible:outline-offset-4"
+                        >
+                            <div className="mb-5 text-[28px]">⭐</div>
+                            <h3 className="mb-[10px] text-[19px] font-bold">
+                                Build Your Watchlist
+                            </h3>
+                            <p className="text-sm leading-[1.7] text-[#888]">
                                 Save movies you want to watch and
                                 keep track of movies you have seen.
                             </p>
                         </Link>
+
                     </div>
                 </section>
             </main>
