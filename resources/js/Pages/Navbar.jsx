@@ -11,134 +11,76 @@ export default function Navbar() {
     };
 
     return (
-        <>
-            <style>{`
-                .main-navbar {
-                    width: 100%;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    flex-wrap: wrap;
-                    gap: 18px;
-                    padding: 18px 5%;
-                    background: #08080b;
-                    border-bottom: 1px solid #24242a;
-                    font-family: Arial, sans-serif;
-                }
+        <nav className="flex w-full flex-wrap items-center justify-between gap-[18px] border-b border-[#24242a] bg-[#08080b] px-[5%] py-[18px] font-[Arial,sans-serif] max-[700px]:justify-center">
+            <Link
+                href="/"
+                className="whitespace-nowrap text-[21px] font-bold text-white no-underline"
+            >
+                MOVIE<span className="text-[#ed1c24]">EXPLORER</span>
+            </Link>
 
-                .navbar-logo {
-                    color: white;
-                    font-size: 21px;
-                    font-weight: bold;
-                    text-decoration: none;
-                    white-space: nowrap;
-                }
-
-                .navbar-logo span {
-                    color: #ed1c24;
-                }
-
-                .navbar-links {
-                    display: flex;
-                    align-items: center;
-                    flex-wrap: wrap;
-                    gap: 20px;
-                }
-
-                .navbar-links a {
-                    color: #aaa;
-                    text-decoration: none;
-                    font-size: 13px;
-                    transition: color .2s;
-                }
-
-                .navbar-links a:hover {
-                    color: #ed1c24;
-                }
-
-                .navbar-account {
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                }
-
-                .navbar-account a,
-                .navbar-account button {
-                    padding: 9px 14px;
-                    border-radius: 5px;
-                    color: white;
-                    text-decoration: none;
-                    font-size: 13px;
-                    cursor: pointer;
-                }
-
-                .navbar-register {
-                    background: #ed1c24;
-                }
-
-                .navbar-register:hover {
-                    background: #c9151c;
-                }
-
-                .navbar-logout {
-                    background: transparent;
-                    border: 1px solid #555;
-                }
-
-                .navbar-logout:hover {
-                    background: #ed1c24;
-                    border-color: #ed1c24;
-                }
-
-                @media (max-width: 700px) {
-                    .main-navbar {
-                        justify-content: center;
-                    }
-
-                    .navbar-links {
-                        justify-content: center;
-                        gap: 14px;
-                    }
-                }
-            `}</style>
-
-            <nav className="main-navbar">
-                <Link href="/" className="navbar-logo text-white font-bold whitespace-nowrap">
-                    MOVIE<span>EXPLORER</span>
+            <div className="flex flex-wrap items-center gap-5 max-[700px]:justify-center max-[700px]:gap-[14px]">
+                <Link href="/" className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]">
+                    Home
                 </Link>
 
-                <div className="navbar-links">
-                    <Link href="/">Home</Link>
-                    <Link href="/discover">Discover</Link>
-                    <Link href="/movies/popular">Popular</Link>
-                    <Link href="/discover/now-playing">Now Playing</Link>
-                    <Link href="/discover/upcoming">Upcoming</Link>
-                    <Link href="/discover/top-rated">Top Rated</Link>
+                <Link href="/discover" className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]">
+                    Discover
+                </Link>
 
-                    {user && (
-                        <Link href="/my-watchlist">My Watchlist</Link>
-                    )}
-                </div>
+                <Link href="/movies/popular" className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]">
+                    Popular
+                </Link>
 
-                <div className="navbar-account">
-                    {user ? (
-                        <button
-                            type="button"
-                            className="navbar-logout"
-                            onClick={handleLogout}
+                <Link href="/discover/now-playing" className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]">
+                    Now Playing
+                </Link>
+
+                <Link href="/discover/upcoming" className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]">
+                    Upcoming
+                </Link>
+
+                <Link href="/discover/top-rated" className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]">
+                    Top Rated
+                </Link>
+
+                {user && (
+                    <Link
+                        href="/my-watchlist"
+                        className="text-[13px] text-[#aaa] no-underline transition-colors duration-200 hover:text-[#ed1c24]"
+                    >
+                        My Watchlist
+                    </Link>
+                )}
+            </div>
+
+            <div className="flex items-center gap-[10px]">
+                {user ? (
+                    <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="cursor-pointer rounded-[5px] border border-[#555] bg-transparent px-[14px] py-[9px] text-[13px] text-white transition-colors duration-200 hover:border-[#ed1c24] hover:bg-[#ed1c24]"
+                    >
+                        Logout
+                    </button>
+                ) : (
+                    <>
+                        <Link
+                            href="/login"
+                            className="rounded-[5px] px-[14px] py-[9px] text-[13px] text-white no-underline transition-colors duration-200 hover:bg-[#ed1c24]"
                         >
-                            Logout
-                        </button>
-                    ) : (
-                        <>
-                            <Link href="/login">Login</Link>
-                            <Link href="/register" className="navbar-register">
-                                Register
-                            </Link>
-                        </>
-                    )}
-                </div>
-            </nav>
-        </>
+                            Login
+                        </Link>
+
+                        <Link
+                            href="/register"
+                            className="rounded-[5px] bg-[#ed1c24] px-[14px] py-[9px] text-[13px] text-white no-underline transition-colors duration-200 hover:bg-[#c9151c]"
+                        >
+                            Register
+                        </Link>
+                    </>
+                )}
+            </div>
+        </nav>
     );
 }
