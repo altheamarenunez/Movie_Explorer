@@ -74,7 +74,7 @@ export default function Movies({ category = 'popular' }) {
                 credentials: 'same-origin',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Accept': 'application/json',
+                    Accept: 'application/json',
                     'X-CSRF-TOKEN': token,
                 },
                 body: JSON.stringify({
@@ -104,7 +104,8 @@ export default function Movies({ category = 'popular' }) {
     const watchTrailer = (title) => {
         window.open(
             `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' official trailer')}`,
-            '_blank'
+            '_blank',
+            'noopener,noreferrer'
         );
     };
 
@@ -112,215 +113,83 @@ export default function Movies({ category = 'popular' }) {
         <>
             <Navbar />
 
-            <div className="movies-page">
-                <style>{`
-                    * {
-                        box-sizing: border-box;
-                    }
+            <main className="min-h-screen bg-[#08080b] font-[Arial,sans-serif] text-white">
+                <header className="bg-[radial-gradient(circle_at_top_right,rgba(237,28,36,0.16),transparent_45%),#08080b] px-[5%] pb-[35px] pt-[45px] sm:pt-[65px]">
+                    <span className="text-xs font-bold tracking-[2px] text-[#ed1c24]">
+                        {selected.label}
+                    </span>
 
-                    body {
-                        margin: 0;
-                        background: #08080b;
-                        color: white;
-                        font-family: Arial, sans-serif;
-                    }
-
-                    .movies-page {
-                        min-height: 100vh;
-                        padding: 0.5rem;
-                        background: #08080b;
-                    }
-
-                    .movies-header {
-                        padding: 65px 5% 35px;
-                        background:
-                            radial-gradient(circle at top right, rgba(237,28,36,.16), transparent 45%),
-                            #08080b;
-                    }
-
-                    .movies-label {
-                        color: #ed1c24;
-                        font-size: 12px;
-                        font-weight: bold;
-                        letter-spacing: 2px;
-                    }
-
-                    .movies-header h1 {
-                        font-size: clamp(32px, 5vw, 48px);
-                        margin: 15px 0;
-                    }
-
-                    .movies-header h1 span {
-                        color: #ed1c24;
-                    }
-
-                    .movies-header p {
-                        color: #999;
-                        line-height: 1.6;
-                    }
-
-                    .movies-section {
-                        padding: 25px 5% 65px;
-                    }
-
-                    .movies-grid {
-                        display: grid;
-                        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                        gap: 22px;
-                    }
-
-                    .movie-card {
-                        overflow: hidden;
-                        background: #151519;
-                        border: 1px solid #29292f;
-                        border-radius: 10px;
-                        transition: .25s;
-                    }
-
-                    .movie-card:hover {
-                        transform: translateY(-5px);
-                        border-color: #ed1c24;
-                    }
-
-                    .movie-poster {
-                        width: 100%;
-                        aspect-ratio: 2 / 3;
-                        object-fit: cover;
-                        display: block;
-                        background: #222;
-                    }
-
-                    .movie-info {
-                        padding: 14px;
-                    }
-
-                    .movie-info h3 {
-                        margin: 0 0 9px;
-                        font-size: 15px;
-                        line-height: 1.4;
-                    }
-
-                    .movie-date {
-                        color: #999;
-                        font-size: 12px;
-                    }
-
-                    .movie-rating {
-                        margin-top: 10px;
-                        color: #ffc107;
-                        font-size: 13px;
-                    }
-
-                    .movie-actions {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 8px;
-                        margin-top: 15px;
-                    }
-
-                    .movie-actions button {
-                        width: 100%;
-                        padding: 10px;
-                        border: none;
-                        border-radius: 5px;
-                        cursor: pointer;
-                        font-weight: bold;
-                        font-size: 12px;
-                    }
-
-                    .watchlist-btn {
-                        background: #ed1c24;
-                        color: white;
-                    }
-
-                    .trailer-btn {
-                        background: #29292f;
-                        color: white;
-                    }
-
-                    .movie-actions button:hover {
-                        opacity: .8;
-                    }
-
-                    .movies-message {
-                        text-align: center;
-                        padding: 60px 15px;
-                        color: #aaa;
-                    }
-
-                    @media (max-width: 500px) {
-                        .movies-grid {
-                            grid-template-columns: repeat(2, minmax(0, 1fr));
-                            gap: 12px;
-                        }
-
-                        .movies-header {
-                            padding: 45px 15px 25px;
-                        }
-
-                        .movies-section {
-                            padding: 20px 10px 45px;
-                        }
-                    }
-                `}</style>
-
-                <header className="movies-header">
-                    <span className="movies-label">{selected.label}</span>
-                    <h1>
+                    <h1 className="my-[15px] text-[32px] font-bold sm:text-5xl">
                         {selected.title.split(' ').slice(0, -1).join(' ')}{' '}
-                        <span>{selected.title.split(' ').slice(-1)}</span>
+                        <span className="text-[#ed1c24]">
+                            {selected.title.split(' ').slice(-1)}
+                        </span>
                     </h1>
-                    <p>{selected.description}</p>
+
+                    <p className="leading-relaxed text-[#999]">
+                        {selected.description}
+                    </p>
                 </header>
 
-                <section className="movies-section">
+                <section className="px-[10px] pb-[45px] pt-5 sm:px-[5%] sm:pb-[65px] sm:pt-[25px]">
                     {loading && (
-                        <div className="movies-message">Loading movies...</div>
+                        <div className="px-[15px] py-[60px] text-center text-[#aaa]">
+                            Loading movies...
+                        </div>
                     )}
 
                     {error && (
-                        <div className="movies-message">{error}</div>
+                        <div className="px-[15px] py-[60px] text-center text-[#ff6b6b]">
+                            {error}
+                        </div>
                     )}
 
                     {!loading && !error && movies.length === 0 && (
-                        <div className="movies-message">No movies found.</div>
+                        <div className="px-[15px] py-[60px] text-center text-[#aaa]">
+                            No movies found.
+                        </div>
                     )}
 
                     {!loading && !error && movies.length > 0 && (
-                        <div className="movies-grid">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] sm:gap-[22px]">
                             {movies.map((movie) => (
-                                <article className="movie-card" key={movie.id}>
+                                <article
+                                    className="overflow-hidden rounded-[10px] border border-[#29292f] bg-[#151519] transition duration-300 hover:-translate-y-[5px] hover:border-[#ed1c24]"
+                                    key={movie.id}
+                                >
                                     <img
-                                        className="movie-poster"
+                                        className="block aspect-[2/3] w-full bg-[#222] object-cover"
                                         src={
                                             movie.poster_path
                                                 ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
                                                 : 'https://placehold.co/500x750/151519/ffffff?text=No+Poster'
                                         }
-                                        alt={movie.title}
+                                        alt={movie.title || 'Movie poster'}
                                     />
 
-                                    <div className="movie-info">
-                                        <h3>{movie.title}</h3>
+                                    <div className="p-2.5 sm:p-[14px]">
+                                        <h3 className="mb-[9px] text-[15px] font-bold leading-[1.4]">
+                                            {movie.title}
+                                        </h3>
 
-                                        <div className="movie-date">
+                                        <div className="text-xs text-[#999]">
                                             {movie.release_date || 'Release date unavailable'}
                                         </div>
 
-                                        <div className="movie-rating">
+                                        <div className="mt-[10px] text-[13px] text-[#ffc107]">
                                             ★ {Number(movie.vote_average || 0).toFixed(1)} / 10
                                         </div>
 
-                                        <div className="movie-actions">
+                                        <div className="mt-[15px] flex flex-col gap-2">
                                             <button
-                                                className="watchlist-btn"
+                                                className="w-full rounded-[5px] bg-[#ed1c24] p-[10px] text-xs font-bold text-white transition hover:opacity-80"
                                                 onClick={() => addToWatchlist(movie)}
                                             >
                                                 + Watchlist
                                             </button>
 
                                             <button
-                                                className="trailer-btn"
+                                                className="w-full rounded-[5px] bg-[#29292f] p-[10px] text-xs font-bold text-white transition hover:opacity-80"
                                                 onClick={() => watchTrailer(movie.title)}
                                             >
                                                 Watch Trailer
@@ -332,7 +201,7 @@ export default function Movies({ category = 'popular' }) {
                         </div>
                     )}
                 </section>
-            </div>
+            </main>
         </>
     );
 }
