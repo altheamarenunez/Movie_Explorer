@@ -5,166 +5,32 @@ export default function Login({ errors = {}, old = {} }) {
     const csrfToken =
         document.querySelector('meta[name="csrf-token"]')?.content || '';
 
-    console.log('Login errors:', JSON.stringify(errors, null, 2));
-
     return (
-        <div className="auth-page">
-            <style>{`
-                * {
-                    box-sizing: border-box;
-                }
-
-                body {
-                    margin: 0;
-                    background: #08080b;
-                    font-family: Arial, sans-serif;
-                    color: white;
-                }
-
-                .auth-page {
-                    min-height: 100vh;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 25px 15px;
-                    background:
-                        radial-gradient(circle at top right, rgba(237,28,36,.16), transparent 40%),
-                        #08080b;
-                }
-
-                .auth-card {
-                    width: 100%;
-                    max-width: 430px;
-                    padding: 38px;
-                    background: #141418;
-                    border: 1px solid #29292f;
-                    border-radius: 12px;
-                }
-
-                .auth-logo {
-                    text-align: center;
-                    font-size: 23px;
-                    font-weight: bold;
-                    margin-bottom: 30px;
-                }
-
-                .auth-logo span {
-                    color: #ed1c24;
-                }
-
-                .auth-card h1 {
-                    text-align: center;
-                    font-size: 30px;
-                    margin-bottom: 10px;
-                }
-
-                .auth-description {
-                    text-align: center;
-                    color: #999;
-                    font-size: 14px;
-                    margin-bottom: 30px;
-                }
-
-                .auth-field {
-                    margin-bottom: 18px;
-                }
-
-                .auth-field label {
-                    display: block;
-                    margin-bottom: 8px;
-                    font-size: 13px;
-                    color: #ddd;
-                }
-
-                .auth-field input {
-                    width: 100%;
-                    padding: 13px;
-                    background: #202026;
-                    color: white;
-                    border: 1px solid #35353d;
-                    border-radius: 6px;
-                    outline: none;
-                }
-
-                .auth-field input:focus {
-                    border-color: #ed1c24;
-                }
-
-                .auth-error {
-                    color: #ff666b;
-                    font-size: 12px;
-                    margin-top: 6px;
-                }
-
-                .auth-remember {
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                    color: #aaa;
-                    font-size: 13px;
-                    margin: 18px 0;
-                }
-
-                .auth-button {
-                    width: 100%;
-                    padding: 14px;
-                    border: none;
-                    border-radius: 6px;
-                    background: #ed1c24;
-                    color: white;
-                    font-weight: bold;
-                    cursor: pointer;
-                }
-
-                .auth-button:hover {
-                    background: #c9151c;
-                }
-
-                .auth-footer {
-                    text-align: center;
-                    color: #999;
-                    font-size: 13px;
-                    margin-top: 25px;
-                }
-
-                .auth-footer a {
-                    color: #ff555b;
-                    text-decoration: none;
-                    font-weight: bold;
-                }
-
-                .auth-home {
-                    display: block;
-                    text-align: center;
-                    margin-top: 20px;
-                    color: #aaa;
-                    text-decoration: none;
-                    font-size: 13px;
-                }
-
-                @media (max-width: 480px) {
-                    .auth-card {
-                        padding: 28px 22px;
-                    }
-                }
-            `}</style>
-
-            <div className="auth-card">
-                <div className="auth-logo">
-                    MOVIE<span>EXPLORER</span>
+        <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top_right,rgba(237,28,36,0.16),transparent_40%),#08080b] px-4 py-6 font-[Arial,sans-serif] text-white">
+            <div className="w-full max-w-[430px] rounded-xl border border-[#29292f] bg-[#141418] px-6 py-9 sm:px-[38px]">
+                <div className="mb-[30px] text-center text-[23px] font-bold">
+                    MOVIE<span className="text-[#ed1c24]">EXPLORER</span>
                 </div>
 
-                <h1>Welcome Back</h1>
+                <h1 className="mb-2 text-center text-3xl font-bold">
+                    Welcome Back
+                </h1>
 
-                <p className="auth-description">
+                <p className="mb-[30px] text-center text-sm text-[#999]">
                     Sign in to continue your movie adventure.
                 </p>
 
                 <form action="/login" method="POST">
                     <input type="hidden" name="_token" value={csrfToken} />
 
-                    <div className="auth-field">
-                        <label htmlFor="email">Email Address</label>
+                    <div className="mb-[18px]">
+                        <label
+                            htmlFor="email"
+                            className="mb-2 block text-[13px] text-[#ddd]"
+                        >
+                            Email Address
+                        </label>
+
                         <input
                             id="email"
                             type="email"
@@ -172,41 +38,72 @@ export default function Login({ errors = {}, old = {} }) {
                             placeholder="Enter your email"
                             defaultValue={old.email || ''}
                             required
+                            className="w-full rounded-md border border-[#35353d] bg-[#202026] p-[13px] text-white outline-none transition focus:border-[#ed1c24]"
                         />
+
                         {errors.email && (
-                            <p className="auth-error">{errors.email}</p>
+                            <p className="mt-1.5 text-xs text-[#ff666b]">
+                                {errors.email}
+                            </p>
                         )}
                     </div>
 
-                    <div className="auth-field">
-                        <label htmlFor="password">Password</label>
+                    <div className="mb-[18px]">
+                        <label
+                            htmlFor="password"
+                            className="mb-2 block text-[13px] text-[#ddd]"
+                        >
+                            Password
+                        </label>
+
                         <input
                             id="password"
                             type="password"
                             name="password"
                             placeholder="Enter your password"
                             required
+                            className="w-full rounded-md border border-[#35353d] bg-[#202026] p-[13px] text-white outline-none transition focus:border-[#ed1c24]"
                         />
+
                         {errors.password && (
-                            <p className="auth-error">{errors.password}</p>
+                            <p className="mt-1.5 text-xs text-[#ff666b]">
+                                {errors.password}
+                            </p>
                         )}
                     </div>
 
-                    <label className="auth-remember">
-                        <input type="checkbox" name="remember" value="1" />
+                    <label className="my-[18px] flex items-center gap-2 text-[13px] text-[#aaa]">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1"
+                            className="accent-[#ed1c24]"
+                        />
                         Remember me
                     </label>
 
-                    <button className="auth-button" type="submit">
+                    <button
+                        className="w-full rounded-md bg-[#ed1c24] p-[14px] font-bold text-white transition hover:bg-[#c9151c]"
+                        type="submit"
+                    >
                         Sign In
                     </button>
                 </form>
 
-                <p className="auth-footer">
-                    Don't have an account? <a href="/register">Register</a>
+                <p className="mt-[25px] text-center text-[13px] text-[#999]">
+                    Don't have an account?{' '}
+                    <a
+                        href="/register"
+                        className="font-bold text-[#ff555b] no-underline hover:underline"
+                    >
+                        Register
+                    </a>
                 </p>
 
-                <a className="auth-home" href="/">
+                <a
+                    className="mt-5 block text-center text-[13px] text-[#aaa] no-underline hover:text-white"
+                    href="/"
+                >
                     Back to Home
                 </a>
             </div>
