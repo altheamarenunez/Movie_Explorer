@@ -111,327 +111,81 @@ export default function Discover() {
 
     return (
         <>
-            <style>{`
-                * {
-                    box-sizing: border-box;
-                }
-
-                body {
-                    margin: 0;
-                    background: #050505;
-                    color: white;
-                    font-family: Arial, sans-serif;
-                }
-
-                .discover-page {
-                    min-height: 100vh;
-                    padding: 0 30px;
-                    background:
-                        radial-gradient(circle at 75% 20%, rgba(237,28,36,.12), transparent 30%),
-                        linear-gradient(135deg, #050505, #0b0b0d);
-                }
-
-                .page-container {
-                    max-width: 1200px;
-                    margin: auto;
-                }
-
-                .discover-hero {
-                    padding: 70px 0 40px;
-                }
-
-                .discover-badge {
-                    display: inline-block;
-                    padding: 7px 14px;
-                    border: 1px solid rgba(237,28,36,.4);
-                    border-radius: 20px;
-                    color: #ed1c24;
-                    font-size: 12px;
-                    font-weight: bold;
-                    text-transform: uppercase;
-                    letter-spacing: 1px;
-                    margin-bottom: 18px;
-                }
-
-                .discover-hero h1 {
-                    font-size: 52px;
-                    line-height: 1;
-                    margin-bottom: 18px;
-                }
-
-                .discover-hero h1 span {
-                    color: #ed1c24;
-                }
-
-                .discover-hero p {
-                    color: #999;
-                    line-height: 1.7;
-                    max-width: 650px;
-                    margin-bottom: 30px;
-                }
-
-                .search-box {
-                    display: flex;
-                    width: 100%;
-                    max-width: 750px;
-                    gap: 10px;
-                }
-
-                .search-box input {
-                    flex: 1;
-                    min-width: 0;
-                    padding: 16px 18px;
-                    background: #151519;
-                    border: 1px solid #33333a;
-                    border-radius: 6px;
-                    color: white;
-                    font-size: 15px;
-                    outline: none;
-                }
-
-                .search-box input:focus {
-                    border-color: #ed1c24;
-                    box-shadow: 0 0 0 2px rgba(237,28,36,.1);
-                }
-
-                .search-box button {
-                    padding: 16px 28px;
-                    background: #ed1c24;
-                    border: none;
-                    border-radius: 6px;
-                    color: white;
-                    font-weight: bold;
-                    cursor: pointer;
-                }
-
-                .search-box button:hover {
-                    background: #c9151c;
-                }
-
-                .search-box button:disabled {
-                    opacity: .6;
-                    cursor: not-allowed;
-                }
-
-                .results-section {
-                    margin-top: 20px;
-                    padding-bottom: 80px;
-                }
-
-                .results-header {
-                    margin-bottom: 25px;
-                }
-
-                .results-header h2 {
-                    font-size: 30px;
-                    margin-bottom: 5px;
-                }
-
-                .results-header p {
-                    color: #777;
-                    margin: 0;
-                }
-
-                .loading-message,
-                .no-results {
-                    padding: 50px 20px;
-                    text-align: center;
-                    color: #888;
-                    background: #111114;
-                    border: 1px solid #242428;
-                    border-radius: 8px;
-                }
-
-                .error-message {
-                    padding: 20px;
-                    text-align: center;
-                    color: #ff6b6b;
-                    background: rgba(237,28,36,.08);
-                    border: 1px solid rgba(237,28,36,.3);
-                    border-radius: 8px;
-                }
-
-                .no-results h3 {
-                    color: white;
-                }
-
-                .movie-grid {
-                    display: grid;
-                    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-                    gap: 22px;
-                }
-
-                .movie-card {
-                    overflow: hidden;
-                    background: #151519;
-                    border: 1px solid #27272c;
-                    border-radius: 8px;
-                    transition: .25s;
-                    min-width: 0;
-                }
-
-                .movie-card:hover {
-                    transform: translateY(-5px);
-                    border-color: rgba(237,28,36,.5);
-                    box-shadow: 0 15px 35px rgba(0,0,0,.35);
-                }
-
-                .movie-poster {
-                    width: 100%;
-                    height: 270px;
-                    display: block;
-                    object-fit: cover;
-                    background: #0d0d0f;
-                }
-
-                .movie-info {
-                    padding: 15px;
-                }
-
-                .movie-title {
-                    font-size: 16px;
-                    line-height: 1.4;
-                    margin: 0 0 8px;
-                    color: white;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 2;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                }
-
-                .movie-date {
-                    color: #777;
-                    font-size: 13px;
-                    margin-bottom: 7px;
-                }
-
-                .movie-rating {
-                    color: #ed1c24;
-                    font-size: 14px;
-                    font-weight: bold;
-                    margin-bottom: 14px;
-                }
-
-                .movie-actions {
-                    display: flex;
-                    gap: 7px;
-                }
-
-                .small-button {
-                    flex: 1;
-                    padding: 9px 5px;
-                    background: #222226;
-                    border: 1px solid #33333a;
-                    color: white;
-                    border-radius: 5px;
-                    cursor: pointer;
-                    font-size: 11px;
-                    font-weight: bold;
-                }
-
-                .small-button:hover {
-                    border-color: #ed1c24;
-                    color: #ed1c24;
-                }
-
-                @media (max-width: 600px) {
-                    .discover-page {
-                        padding: 0 16px;
-                    }
-
-                    .discover-hero {
-                        padding-top: 45px;
-                    }
-
-                    .discover-hero h1 {
-                        font-size: 40px;
-                    }
-
-                    .search-box {
-                        flex-direction: column;
-                    }
-
-                    .search-box button {
-                        width: 100%;
-                    }
-
-                    .movie-grid {
-                        grid-template-columns: repeat(2, 1fr);
-                        gap: 12px;
-                    }
-
-                    .movie-poster {
-                        height: 230px;
-                    }
-
-                    .movie-info {
-                        padding: 10px;
-                    }
-                }
-            `}</style>
-
             <Navbar />
 
-            <main className="discover-page">
-                <div className="page-container">
-                    <section className="discover-hero">
-                        <div className="discover-badge">
+            <main className="min-h-screen bg-[radial-gradient(circle_at_75%_20%,rgba(237,28,36,0.12),transparent_30%),linear-gradient(135deg,#050505,#0b0b0d)] px-4 text-white sm:px-[30px]">
+                <div className="mx-auto max-w-[1200px]">
+                    <section className="pb-10 pt-12 sm:pt-[70px]">
+                        <div className="mb-[18px] inline-block rounded-full border border-[rgba(237,28,36,0.4)] px-[14px] py-[7px] text-xs font-bold uppercase tracking-wider text-[#ed1c24]">
                             🎬 Movie Search
                         </div>
 
-                        <h1>
-                            Discover <span>Movies.</span>
+                        <h1 className="mb-[18px] text-[40px] font-bold leading-none sm:text-[52px]">
+                            Discover <span className="text-[#ed1c24]">Movies.</span>
                         </h1>
 
-                        <p>
+                        <p className="mb-[30px] max-w-[650px] leading-[1.7] text-[#999]">
                             Search for your favorite movies and discover
                             something new to watch. Enter a movie title
                             below to get started.
                         </p>
 
-                        <form className="search-box" onSubmit={searchMovies}>
+                        <form
+                            className="flex w-full max-w-[750px] flex-col gap-2.5 sm:flex-row"
+                            onSubmit={searchMovies}
+                        >
                             <input
                                 type="text"
                                 value={query}
                                 onChange={(event) => setQuery(event.target.value)}
                                 placeholder="Search for a movie..."
                                 autoComplete="off"
+                                className="min-w-0 flex-1 rounded-md border border-[#33333a] bg-[#151519] px-[18px] py-4 text-[15px] text-white outline-none transition focus:border-[#ed1c24] focus:ring-2 focus:ring-[rgba(237,28,36,0.1)]"
                             />
 
-                            <button type="submit" disabled={loading}>
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="rounded-md bg-[#ed1c24] px-7 py-4 font-bold text-white transition hover:bg-[#c9151c] disabled:cursor-not-allowed disabled:opacity-60"
+                            >
                                 {loading ? 'Searching...' : '🔎 Search'}
                             </button>
                         </form>
                     </section>
 
                     {!searched && (
-                        <div className="loading-message">
+                        <div className="rounded-lg border border-[#242428] bg-[#111114] px-5 py-[50px] text-center text-[#888]">
                             🔎 Search for a movie above to get started.
                         </div>
                     )}
 
                     {searched && (
-                        <section className="results-section">
-                            <div className="results-header">
-                                <h2>Search Results</h2>
-                                <p>
+                        <section className="mt-5 pb-20">
+                            <div className="mb-[25px]">
+                                <h2 className="mb-[5px] text-3xl font-bold">
+                                    Search Results
+                                </h2>
+
+                                <p className="text-[#777]">
                                     Results for "{query}"
                                 </p>
                             </div>
 
                             {loading && (
-                                <div className="loading-message">
+                                <div className="rounded-lg border border-[#242428] bg-[#111114] px-5 py-[50px] text-center text-[#888]">
                                     🔎 Searching for movies...
                                 </div>
                             )}
 
                             {error && (
-                                <div className="error-message">
+                                <div className="rounded-lg border border-[rgba(237,28,36,0.3)] bg-[rgba(237,28,36,0.08)] p-5 text-center text-[#ff6b6b]">
                                     <strong>
                                         Unable to search for movies.
                                     </strong>
-                                    <p>{error}</p>
-                                    <p>
+
+                                    <p className="mt-2">{error}</p>
+
+                                    <p className="mt-2">
                                         Please check your Laravel backend
                                         and TMDB connection.
                                     </p>
@@ -439,8 +193,11 @@ export default function Discover() {
                             )}
 
                             {!loading && !error && movies.length === 0 && (
-                                <div className="no-results">
-                                    <h3>No Movies Found</h3>
+                                <div className="rounded-lg border border-[#242428] bg-[#111114] px-5 py-[50px] text-center text-[#888]">
+                                    <h3 className="mb-2 text-lg font-bold text-white">
+                                        No Movies Found
+                                    </h3>
+
                                     <p>
                                         Try searching for another movie title.
                                     </p>
@@ -448,10 +205,10 @@ export default function Discover() {
                             )}
 
                             {!loading && !error && movies.length > 0 && (
-                                <div className="movie-grid">
+                                <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] sm:gap-[22px]">
                                     {movies.map((movie) => (
                                         <article
-                                            className="movie-card"
+                                            className="group min-w-0 overflow-hidden rounded-lg border border-[#27272c] bg-[#151519] transition duration-300 hover:-translate-y-1 hover:border-[rgba(237,28,36,0.5)] hover:shadow-[0_15px_35px_rgba(0,0,0,0.35)]"
                                             key={movie.id}
                                         >
                                             <img
@@ -461,35 +218,35 @@ export default function Discover() {
                                                         : ''
                                                 }
                                                 alt={movie.title || 'Movie poster'}
-                                                className="movie-poster"
+                                                className="block h-[230px] w-full bg-[#0d0d0f] object-cover sm:h-[270px]"
                                                 onError={(event) => {
                                                     event.currentTarget.style.visibility = 'hidden';
                                                 }}
                                             />
 
-                                            <div className="movie-info">
-                                                <h3 className="movie-title">
+                                            <div className="p-2.5 sm:p-[15px]">
+                                                <h3 className="mb-2 line-clamp-2 text-base font-bold leading-[1.4] text-white">
                                                     {movie.title || movie.original_title}
                                                 </h3>
 
-                                                <p className="movie-date">
+                                                <p className="mb-[7px] text-[13px] text-[#777]">
                                                     {movie.release_date || 'Release date unknown'}
                                                 </p>
 
-                                                <p className="movie-rating">
+                                                <p className="mb-[14px] text-sm font-bold text-[#ed1c24]">
                                                     ★ {Number(movie.vote_average || 0).toFixed(1)}
                                                 </p>
 
-                                                <div className="movie-actions">
+                                                <div className="flex gap-[7px]">
                                                     <button
-                                                        className="small-button"
+                                                        className="flex-1 rounded-[5px] border border-[#33333a] bg-[#222226] px-1 py-[9px] text-[11px] font-bold text-white transition hover:border-[#ed1c24] hover:text-[#ed1c24]"
                                                         onClick={() => addToWatchlist(movie)}
                                                     >
                                                         + Watchlist
                                                     </button>
 
                                                     <button
-                                                        className="small-button"
+                                                        className="flex-1 rounded-[5px] border border-[#33333a] bg-[#222226] px-1 py-[9px] text-[11px] font-bold text-white transition hover:border-[#ed1c24] hover:text-[#ed1c24]"
                                                         onClick={() => watchTrailer(movie.title)}
                                                     >
                                                         Trailer
